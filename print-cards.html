@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v2.0 印刷用カードシート完全版 | ミラクル・フェスティバル</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    @media print {
+      body {
+        background-color: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .print-page {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 5mm !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    .print-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 16px auto;
+      padding: 6mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    /* 標準TCGサイズ 2.5 x 3.5 インチ (63.5mm x 88.9mm) に厳密固定 */
+    .cut-slot {
+      border: 1px dashed #cbd5e1;
+      padding: 1px;
+      border-radius: 14px;
+      width: 64.5mm;
+      margin: 0 auto;
+    }
+
+    .card-rounded {
+      width: 63.5mm;
+      height: 88.9mm;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    .art-box {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .art-placeholder {
+      background-image: repeating-linear-gradient(45deg,
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0.55) 6px,
+          rgba(241, 245, 249, 0.55) 6px,
+          rgba(241, 245, 249, 0.55) 12px);
+    }
+
+    ruby rt {
+      font-size: 0.62em;
+      color: #475569;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  <!-- 操作バー（画面表示時のみ） -->
+  <header
+    class="no-print sticky top-0 z-50 bg-indigo-900 text-white shadow-md p-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="font-black text-base sm:text-lg">『ミラクル・フェスティバル』v2.0 印刷用カードシート（角丸・明るいトーン）</h1>
+      <p class="text-xs text-indigo-200">全44枚（ニーズ3・ロール5+1・バリア15・配慮21）＋ ルール説明＆スコアボード</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="sample-designs.html"
+        class="text-xs font-bold bg-indigo-800 hover:bg-indigo-700 px-3.5 py-2 rounded-lg transition">
+        デザインサンプルへ
+      </a>
+      <button onclick="window.print()"
+        class="bg-amber-400 hover:bg-amber-300 text-indigo-950 font-black px-5 py-2 rounded-lg shadow-lg flex items-center gap-2 transition cursor-pointer text-sm">
+        A4で印刷する (Print)
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       ページ 1: v2.0 ルール説明書
+       ========================================== -->
+  <section class="print-page page-break flex flex-col justify-between">
+    <div>
+      <div class="border-b-4 border-indigo-500 pb-3 flex justify-between items-end">
+        <div>
+          <span class="text-xs font-black tracking-widest text-indigo-600 uppercase">Cooperative Board Game v2.0</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-0.5">みんなでつくる！ミラクル・フェスティバル</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            聴覚障がいの多様性・3つのバリア・デフスペース・<ruby>建設的対話<rt>けんせつてきたいわ</rt></ruby>を学ぶ協力型カードゲーム
+          </p>
+        </div>
+        <div class="text-right">
+          <span class="inline-block bg-indigo-100 text-indigo-900 text-xs px-3.5 py-1.5 rounded-full font-bold">
+            4〜6人 ｜ 約20分（計45〜60分）
+          </span>
+        </div>
+      </div>
+
+      <!-- 2つのモード & コア概念 -->
+      <div class="grid grid-cols-2 gap-3.5 my-4">
+        <div class="bg-purple-50 border border-purple-200 p-3.5 rounded-2xl text-[13px]">
+          <span class="font-black text-purple-900 block mb-2 text-base">🎯 このゲームで体験する3つのポイント</span>
+          <ul class="space-y-1.5 text-slate-700 leading-snug">
+            <li><strong>① ニーズの違い：</strong> ろう・中途失聴・難聴で必要な工夫が変わる！</li>
+            <li><strong>② 対話と確認：</strong> 「どの方法が合う？」と本人に聞いて決める！</li>
+            <li><strong>③ わかったふり防止：</strong> 「次に何をするか」を最後に優しく確認！</li>
+          </ul>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 p-3.5 rounded-2xl text-[13px]">
+          <span class="font-black text-sky-900 block mb-2 text-base">🏛️ 3つのバリア × デフ・スペース</span>
+          <ul class="space-y-1.5 text-slate-700 leading-snug">
+            <li><strong>環境のバリア：</strong> 騒音・暗がり・狭い通路など空間の壁</li>
+            <li><strong>情報のバリア：</strong> 音声放送・誤認識・字幕不足などの壁</li>
+            <li><strong>意識のバリア：</strong> わかったふり・決めつけ・孤立などの壁</li>
+            <li class="pt-1 text-sky-800 font-bold">→ 円形U字配置や光・吸音など「空間の工夫」で解決！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ゲームの準備 -->
+      <div class="mb-4">
+        <h3 class="text-sm font-black bg-indigo-600 text-white px-4 py-1.5 rounded-full inline-block mb-2">
+          1. ゲームの<ruby>準備<rt>じゅんび</rt></ruby>
+        </h3>
+        <ol class="list-decimal list-inside text-[13px] space-y-1.5 text-slate-700 pl-1 leading-snug">
+          <li><strong>役（ロール）を決める：</strong> 1人が主役「ひかり（当事者役）」、他の人はサポート役を選びます。</li>
+          <li><strong>ニーズカードを引く：</strong> ひかりは「ろう者」「中途失聴」「難聴」から1枚を引き、特性を共有します。</li>
+          <li><strong>手札を配る：</strong> 各プレイヤーに「配慮カード」を3枚ずつ配り、「バリアカード」を山札にします。</li>
+        </ol>
+      </div>
+
+      <!-- 1ターンの5ステップ -->
+      <div class="mb-4">
+        <h3 class="text-sm font-black bg-indigo-600 text-white px-4 py-1.5 rounded-full inline-block mb-2">
+          2. 1ターンの進め方（全6ターン）
+        </h3>
+        <div class="grid grid-cols-5 gap-2 text-xs">
+          <div class="border border-orange-200 bg-orange-50 p-2.5 rounded-2xl">
+            <span class="font-black text-orange-700 block mb-1 text-[13px]">① バリア</span>
+            <p class="text-slate-700 leading-snug">山札から困りごとカードを1枚めくる。</p>
+          </div>
+          <div class="border border-purple-200 bg-purple-50 p-2.5 rounded-2xl">
+            <span class="font-black text-purple-700 block mb-1 text-[13px]">② 対話</span>
+            <p class="text-slate-700 leading-snug">ひかりに「どの方法が合う？」と確認。</p>
+          </div>
+          <div class="border border-sky-200 bg-sky-50 p-2.5 rounded-2xl">
+            <span class="font-black text-sky-700 block mb-1 text-[13px]">③ 提案</span>
+            <p class="text-slate-700 leading-snug">相性（◎）を見て配慮カードを出す。</p>
+          </div>
+          <div class="border border-emerald-200 bg-emerald-50 p-2.5 rounded-2xl">
+            <span class="font-black text-emerald-700 block mb-1 text-[13px]">④ 確認</span>
+            <p class="text-slate-700 leading-snug">「次の行動わかる？」と最終確認！</p>
+          </div>
+          <div class="border border-amber-200 bg-amber-50 p-2.5 rounded-2xl">
+            <span class="font-black text-amber-800 block mb-1 text-[13px]">⑤ 加点</span>
+            <p class="text-slate-700 leading-snug">完全解決ならボーナス＋10点！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 特別ルールと大切な約束 -->
+      <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-2xl text-[13px] space-y-1.5">
+        <div class="font-black text-amber-900 text-sm">🌟 ゲームの大切なルール（減点ゼロの協力ゲーム）</div>
+        <p class="text-amber-950 leading-relaxed">
+          ・<strong>失敗はありません！</strong> どんな提案もナイスチャレンジ。減点は一切ありません。<br>
+          ・<strong>複数手段コンボのコツ：</strong> 「音声認識だけ」「手話だけ」など1つだけでは誤認識や漏れが起きることも。仲間のカードを重ねて<strong>複数手段コンボ</strong>を狙おう！
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-200 pt-2.5 text-xs text-slate-600 flex justify-between items-center font-bold">
+      <span>🎯 目標：合計100点達成でミラクル・フェスティバル大成功！</span>
+      <span>InclusiveGame / ミミノバ</span>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ページ 2: ニーズカード（3枚）＆ スコアボード
+       ========================================== -->
+  <section class="print-page page-break flex flex-col justify-between">
+    <div>
+      <div class="flex justify-between items-center mb-2 border-b pb-1">
+        <h3 class="font-black text-sm text-purple-800">【シート 1】当事者ニーズカード（全3種：63.5×88.9mm）＆ スコアトラック</h3>
+        <span class="text-xs text-slate-400">※点線にそって切り取ってください</span>
+      </div>
+
+      <div id="needs-grid" class="grid grid-cols-3 gap-1.5 mb-5"></div>
+
+      <!-- スコアトラック -->
+      <div class="border-2 border-indigo-300 bg-indigo-50/60 p-3.5 rounded-3xl">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm font-black text-indigo-950">🎯 フェスティバル成功スコアトラック（目指せ100点！）</span>
+          <span class="text-xs text-indigo-600 font-bold">コマを進めてね</span>
+        </div>
+        <div class="grid grid-cols-11 gap-1 text-center font-black text-sm">
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">0<br><span
+              class="text-[9px] text-slate-400">START</span></div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">10</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">20</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">30</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">40</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">50</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">60</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">70</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">80</div>
+          <div class="bg-white border border-indigo-200 p-2 rounded-xl">90</div>
+          <div class="bg-amber-300 border-2 border-amber-500 text-indigo-950 p-2 rounded-xl shadow-sm">100<br><span
+              class="text-[9px]">GOAL!</span></div>
+        </div>
+      </div>
+
+      <!-- 切り取りコマ -->
+      <div class="mt-4 flex items-center gap-3">
+        <span class="text-xs font-bold text-slate-500">切り取りコマ:</span>
+        <div
+          class="border border-dashed border-slate-400 w-10 h-10 rounded-full flex items-center justify-center bg-indigo-100 font-black text-xs text-indigo-900">
+          TEAM</div>
+        <div
+          class="border border-dashed border-slate-400 w-10 h-10 rounded-full flex items-center justify-center bg-amber-100 font-black text-xs text-amber-900">
+          STAR</div>
+        <div
+          class="border border-dashed border-slate-400 w-10 h-10 rounded-full flex items-center justify-center bg-emerald-100 font-black text-xs text-emerald-900">
+          GOAL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ページ 3: ロールカード（5枚 + カスタム1枚）
+       ========================================== -->
+  <section class="print-page page-break">
+    <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+      <h3 class="font-black text-sm text-indigo-800">【シート 2】キャラクター・ロールカード（4〜6名対応：63.5×88.9mm）</h3>
+      <span class="text-xs text-slate-400">※1人1枚選んで手元に置きます</span>
+    </div>
+    <div id="roles-grid" class="grid grid-cols-3 gap-1.5"></div>
+  </section>
+
+  <!-- ==========================================
+       ページ 4: バリアカード 1〜9
+       ========================================== -->
+  <section class="print-page page-break">
+    <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+      <h3 class="font-black text-sm text-orange-700">【シート 3】バリア（困りごと）カード 1〜9（環境・情報）</h3>
+      <span class="text-xs text-slate-400">※山札にして毎ターン1枚引きます</span>
+    </div>
+    <div id="barriers-grid-1" class="grid grid-cols-3 gap-1.5"></div>
+  </section>
+
+  <!-- ==========================================
+       ページ 5: バリアカード 10〜15
+       ========================================== -->
+  <section class="print-page page-break">
+    <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+      <h3 class="font-black text-sm text-purple-700">【シート 4】バリア（困りごと）カード 10〜15（情報・意識）</h3>
+      <span class="text-xs text-slate-400">※シート3と混ぜて山札にします</span>
+    </div>
+    <div id="barriers-grid-2" class="grid grid-cols-3 gap-1.5"></div>
+  </section>
+
+  <!-- ==========================================
+       ページ 6: 配慮カード 1〜9
+       ========================================== -->
+  <section class="print-page page-break">
+    <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+      <h3 class="font-black text-sm text-sky-700">【シート 5】配慮カード 1〜9（デフ・スペース＆情報ツール）</h3>
+      <span class="text-xs text-slate-400">※手札として3枚ずつ配ります</span>
+    </div>
+    <div id="solutions-grid-1" class="grid grid-cols-3 gap-1.5"></div>
+  </section>
+
+  <!-- ==========================================
+       ページ 7: 配慮カード 10〜18
+       ========================================== -->
+  <section class="print-page page-break">
+    <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+      <h3 class="font-black text-sm text-emerald-700">【シート 6】配慮カード 10〜18（情報ツール＆建設的対話）</h3>
+      <span class="text-xs text-slate-400">※シート5と混ぜて山札にします</span>
+    </div>
+    <div id="solutions-grid-2" class="grid grid-cols-3 gap-1.5"></div>
+  </section>
+
+  <!-- ==========================================
+       ページ 8: 配慮カード 19〜20 ＆ 振り返りシート
+       ========================================== -->
+  <section class="print-page flex flex-col justify-between">
+    <div>
+      <div class="flex justify-between items-center mb-1.5 border-b pb-1">
+        <h3 class="font-black text-sm text-amber-800">【シート 7】配慮カード 19〜21 ＆ 振り返りリフレクションシート</h3>
+        <span class="text-xs text-slate-400">※ゲーム終了後の振り返りに使います</span>
+      </div>
+      <div id="solutions-grid-3" class="grid grid-cols-3 gap-1.5 mb-5"></div>
+
+      <!-- ワークショップ振り返りボックス -->
+      <div class="border-2 border-indigo-200 bg-indigo-50/40 rounded-3xl p-5">
+        <h4 class="font-black text-base text-indigo-950 mb-3">💬 ワークショップ振り返り（リフレクション）シート</h4>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="bg-white p-3 rounded-2xl border border-indigo-100">
+            <strong class="text-indigo-900 block mb-1">1. 同じ聴覚障がいでも、「ろう・中途失聴・難聴」で必要な配慮が違うことに気づきましたか？</strong>
+            <div class="h-10 border-b border-dashed border-slate-300"></div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-indigo-100">
+            <strong class="text-indigo-900 block mb-1">2. 「わかったふり」を防ぐために、一番大切だった声かけやステップは何でしたか？</strong>
+            <div class="h-10 border-b border-dashed border-slate-300"></div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-indigo-100">
+            <strong class="text-indigo-900 block mb-1">3. 明日、学校や職場の「環境・情報・意識」を1つだけ変えるとしたら何をしますか？</strong>
+            <div class="h-10 border-b border-dashed border-slate-300"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       カードデータ＆共通テンプレート描画スクリプト
+       ========================================== -->
+  <script>
+    // 1. ニーズカード (3枚：12pxで4行相当＝約64〜72文字)
+    const NEEDS_CARDS = [
+      {
+        id: "TYPE-A",
+        title: "ろう者タイプ",
+        sub: "（手話がメイン）",
+        desc: "生まれつきや小さい頃から耳が聞こえず、手話が第一言語です。日本語の長い文章やむずかしい漢字だけの説明は、読み取りづらいことがあります。",
+        good: "手話・図解・短いメモ",
+        warn: "長い字幕・音声認識だけ",
+        imgHint: "手話で話すイラスト枠",
+        img: "images/needs_deaf.jpg"
+      },
+      {
+        id: "TYPE-B",
+        title: "中途失聴タイプ",
+        sub: "（文字がメイン）",
+        desc: "大人になってから耳が聞こえなくなったため、手話は使えないことが多いです。話せるので「あいさつを無視した」と誤解されやすい悩みがあります。",
+        good: "字幕・チャット・事前資料",
+        warn: "手話だけで話す",
+        imgHint: "チャットで話すイラスト枠",
+        img: "images/needs_late_deafened.jpg"
+      },
+      {
+        id: "TYPE-C",
+        title: "難聴タイプ",
+        sub: "（補聴器＋口話）",
+        desc: "補聴器で音は聞こえますが、言葉をハッキリ聞き分けるのは苦手です。ザワザワした場所や、みんなの同時おしゃべりはノイズだらけになってしまいます。",
+        good: "デフスペース・正面対話",
+        warn: "反響音・マスクの早口",
+        imgHint: "補聴器で話すイラスト枠",
+        img: "images/needs_hard_of_hearing.jpg"
+      }
+    ];
+
+    // 2. ロールカード (5枚 + カスタム1枚)
+    const ROLES_CARDS = [
+      {
+        no: "No.01",
+        badge: "主役 / 当事者",
+        name: "ひかり",
+        sub: "視覚の達人",
+        desc: "音の情報は届きにくいけれど、目に入る情報や図解、空間の整理は誰よりも得意！チームのピンチを救うヒーローです。",
+        skill: "スーパービジュアル",
+        pt: "+10点",
+        skillDesc: "合う配慮＋行動確認で＋10点！",
+        theme: "indigo",
+        img: "images/sample_2_flatvector.jpg",
+        imgHint: ""
+      },
+      {
+        no: "No.02",
+        badge: "サポート役",
+        name: "れん",
+        sub: "ひらめき担当",
+        desc: "「こうしたら伝わるかも！」と新しい道具や工夫を次々と思いつくのが得意な、チームの明るいアイデアマンです！",
+        skill: "ナイスひらめき",
+        pt: "交換",
+        skillDesc: "山札からカードを1枚交換できる！",
+        theme: "blue",
+        img: "images/role_ren.jpg",
+        imgHint: "れん君のイラスト枠"
+      },
+      {
+        no: "No.03",
+        badge: "サポート役",
+        name: "あおい",
+        sub: "つなぎ役担当",
+        desc: "「1つの方法だけじゃ足りないかも」と気づき、複数の手段を組み合わせて届ける優しいサポーターです。",
+        skill: "マルチアシスト",
+        pt: "コンボ",
+        skillDesc: "仲間のカードに別手段を重ねられる！",
+        theme: "emerald",
+        img: "images/role_aoi.jpg",
+        imgHint: "あおいさんのイラスト枠"
+      },
+      {
+        no: "No.04",
+        badge: "サポート役",
+        name: "たくみ",
+        sub: "空間・段取り",
+        desc: "机の配置や光の向きを整えて、だれでも安心して顔を見合わせて話せるデフ・スペースをつくる空間リーダーです。",
+        skill: "空間クリエイター",
+        pt: "+5点",
+        skillDesc: "デフスペース使用で＋5点ボーナス！",
+        theme: "amber",
+        img: "images/role_takumi.jpg",
+        imgHint: "たくみ君のイラスト枠"
+      },
+      {
+        no: "No.05",
+        badge: "5〜6人目用",
+        name: "みさき",
+        sub: "記録サポーター",
+        desc: "話し合いの大事なポイントをメモや図にしてみんなに共有し、情報の取りこぼしを防ぐ頼れる記録サポーターです。",
+        skill: "シェアノート",
+        pt: "予知",
+        skillDesc: "次のバリアを1枚チラ見できる！",
+        theme: "rose",
+        img: "images/role_misaki.jpg",
+        imgHint: "みさきさんのイラスト枠"
+      },
+      {
+        no: "FREE",
+        badge: "カスタム枠",
+        name: "じぶんのキャラ",
+        sub: "自由ロール",
+        desc: "自分の名前と得意なスキルを書き込んで、オリジナルメンバーとしてフェスを大成功に導きましょう！",
+        skill: "マイスキル",
+        pt: "自由",
+        skillDesc: "自分のとくいわざを書こう！",
+        theme: "slate",
+        img: "",
+        imgHint: "似顔絵をかこう！"
+      }
+    ];
+
+    // 3. バリアカード (15枚：12pxで4行相当＝約64〜72文字)
+    const BARRIER_CARDS = [
+      { id: "B-01", type: "環境のバリア", color: "orange", title: "ざわざわ体育館", sub: "", desc: "広い体育館は音が反響しやすく、補聴器は周りの雑音まで大きく拾ってしまうため、大事な指示がまったく聞き取れません！", hint: "音響調整 / 視覚化", img: "images/barrier_01_gym.jpg" },
+      { id: "B-02", type: "環境のバリア", color: "orange", title: "暗がりシアター", sub: "", desc: "映像を見せるために部屋が真っ暗になり、相手の表情や口元の動き、手話がまったく見えず、会話ができなくなってしまいました！", hint: "間接照明 / 光", img: "images/barrier_02_dark.jpg" },
+      { id: "B-03", type: "環境のバリア", color: "orange", title: "せまぜま通路", sub: "", desc: "通路がせまくて1列でしか歩けないため、歩きながら手話で話したり、横に並んでメモを見せ合ったりすることができません！", hint: "幅広スロープ", img: "images/barrier_03_hallway.jpg" },
+      { id: "B-04", type: "環境のバリア", color: "orange", title: "見通しの悪い柱", sub: "", desc: "部屋の中央に太い柱や高い仕切りがあり、遠くにいる仲間の姿や合図が見えないため、急な危険や呼びかけに気づけません！", hint: "U字配置 / 視界", img: "images/barrier_04_pillar.jpg" },
+      { id: "B-05", type: "環境のバリア", color: "orange", title: "休憩チャイム不明", sub: "", desc: "作業の終わりや休憩を知らせるチャイムが音だけで鳴るため、いつ休んでいいのかタイミングが分からずとても困っています。", hint: "パトライト / 時計", img: "images/barrier_05_chime.jpg" },
+
+      { id: "B-06", type: "情報のバリア", color: "blue", title: "とつぜんの館内放送", sub: "", desc: "「集合場所が変わりました！」という大切な緊急アナウンスがスピーカーの音だけで流れたため、内容に気づけませんでした！", hint: "チャット / 書面", img: "images/barrier_06_announcement.jpg" },
+      { id: "B-07", type: "情報のバリア", color: "blue", title: "配慮の不揃い", sub: "", desc: "案内動画に手話はついているのに字幕がない（または字幕だけで手話がない）ため、人によっては内容をまったく理解できません！", hint: "ダブル保障", img: "images/barrier_07_mismatch.jpg" },
+      { id: "B-08", type: "情報のバリア", color: "blue", title: "音声認識の誤変換", sub: "", desc: "みんなが早口で専門用語を話したため、音声文字起こしアプリがヘンな日本語ばかりを表示し、かえって混乱してしまいます！", hint: "事前資料 / 要約", img: "images/barrier_08_misrecognition.jpg" },
+      { id: "B-09", type: "情報のバリア", color: "blue", title: "同時発話＆雑談", sub: "", desc: "会議で複数人が一斉に話し始め、誰が何を言っているか追えません。休憩中の楽しい雑談にも入れず、ひとりで孤立してしまいます。", hint: "挙手 / 見える化", img: "images/barrier_09_overlapping.jpg" },
+      { id: "B-10", type: "情報のバリア", color: "blue", title: "ひとり残業の電話", sub: "", desc: "職場に一人で残った時に電話が鳴り、同時にお客さんも来てしまいました。通話で応対できず、とても気まずい思いをしています。", hint: "代理 / 指差し", img: "images/barrier_10_phone.jpg" },
+
+      { id: "B-11", type: "意識のバリア", color: "purple", title: "「わかったふり」", sub: "", desc: "会話についていけず質問したいけれど、「話の流れを止めちゃ悪いかな」と気をつかってしまい、思わず「わかったふり」をします。", hint: "行動確認チェック", img: "images/barrier_11_pretend.jpg" },
+      { id: "B-12", type: "意識のバリア", color: "purple", title: "「挨拶無視」の誤解", sub: "", desc: "話すことができるので「聞こえているはず」と思われ、後ろからのあいさつに気づけなかっただけで「無視された」と誤解されました。", hint: "肩トントン / 周知", img: "images/barrier_12_greeting.jpg" },
+      { id: "B-13", type: "意識のバリア", color: "purple", title: "「補聴器ならOK」", sub: "", desc: "「補聴器をつけているから普通の声で大丈夫でしょ」と周囲が思い込んでしまい、必要な配慮が途中で止まってしまいました。", hint: "建設的対話", img: "images/barrier_13_assumption.jpg" },
+      { id: "B-14", type: "意識のバリア", color: "purple", title: "「予算がない」の壁", sub: "", desc: "イベントや研修に参加したいのに、「予算や定員の都合で手話通訳は用意できない」と言われて参加をあきらめそうになります！", hint: "情報保障者配置", img: "images/barrier_14_budget.jpg" },
+      { id: "B-15", type: "意識のバリア", color: "purple", title: "確認なし・丸投げ", sub: "", desc: "本人に「どの方法が良い？」と聞かずに周囲だけで勝手にやり方を決めたため、結局うまく伝わらず本人の負担が増えました。", hint: "まず本人に確認", img: "images/barrier_15_noconsult.jpg" }
+    ];
+
+    // 4. 配慮カード (20枚：12pxで4行相当＝約64〜72文字)
+    const SOLUTION_CARDS = [
+      { id: "S-01", cat: "デフ・スペース", color: "sky", pt: "+20点", title: "円形・U字の座席配置", desc: "机やイスを丸やUの字に並べて、全員の顔・口元・手話が360度見通せるようにし、死角をゼロにする空間デザインです！", fit: ["◎", "◎", "◎"], img: "images/solution_01_u_shape.jpg" },
+      { id: "S-02", cat: "デフ・スペース", color: "sky", pt: "+20点", title: "やさしい光と背景色", desc: "まぶしい逆光を防ぐ間接照明を使い、手話や表情がクッキリ見やすい色の壁（ブルー系など）に整えて目の疲れを防ぎます。", fit: ["◎", "◎", "◎"], img: "images/solution_02_lighting.jpg" },
+      { id: "S-03", cat: "デフ・スペース", color: "sky", pt: "+15点", title: "ゆったり幅広スロープ", desc: "2〜3人が横に並んで歩いてもぶつからない広い通路やスロープをつくり、移動しながらでも手話や筆談ができるようにします。", fit: ["◎", "○", "◎"], img: "images/solution_03_wide_path.jpg" },
+      { id: "S-04", cat: "デフ・スペース", color: "sky", pt: "+20点", title: "吸音カーテン＆マット", desc: "壁や床に音を吸収するカーテンやマットを敷き、補聴器の大敵であるイヤな音の反響（エコー）をスッキリとおさえます！", fit: ["○", "○", "◎"], img: "images/solution_04_acoustics.jpg" },
+      { id: "S-05", cat: "デフ・スペース", color: "sky", pt: "+20点", title: "パトライト＆電波時計", desc: "チャイムや緊急の合図を音だけでなく「光のランプ」と「見やすい時計」で知らせることで、誰でも時間の切り替えが分かります。", fit: ["◎", "◎", "◎"], img: "images/solution_05_patlite.jpg" },
+
+      { id: "S-06", cat: "情報・ツール", color: "emerald", pt: "+25点", title: "手話と字幕のダブル", desc: "手話通訳（またはわかりやすい表現）と、大きく見やすい字幕の「両方」をそろえることで、どんなニーズの人にも確実に届きます！", fit: ["◎", "◎", "◎"], img: "images/solution_06_double.jpg" },
+      { id: "S-07", cat: "情報・ツール", color: "emerald", pt: "+15点", title: "ボード＆チャット", desc: "仕事の順番や大事なことはホワイトボードに図で書き、急な変更や連絡はグループチャットで全員に文字で一斉送信します。", fit: ["○", "◎", "◎"], img: "images/solution_07_board_chat.jpg" },
+      { id: "S-08", cat: "情報・ツール", color: "emerald", pt: "+20点", title: "事前資料＋読み原稿", desc: "会議や授業の前に資料と読み原稿を配っておき、今どこを話しているか指でさしながら進めるので、途中で迷子になりません！", fit: ["○", "◎", "◎"], img: "images/solution_08_handout.jpg" },
+      { id: "S-09", cat: "情報・ツール", color: "emerald", pt: "+20点", title: "情報保障者の配置", desc: "話の内容をリアルタイムで文字に打つノートテイカーや、手話通訳者をしっかり配置して、情報格差をなくす体制をつくります。", fit: ["◎", "◎", "◎"], img: "images/solution_09_supporter.jpg" },
+      { id: "S-10", cat: "情報・ツール", color: "emerald", pt: "+20点", title: "音声認識＋要約メモ", desc: "便利な音声文字起こしアプリを使いつつ、専門用語の変換ミスがあった時は仲間がホワイトボードやメモでサッとフォローします。", fit: ["△", "◎", "◎"], img: "images/solution_10_speech_memo.jpg" },
+      { id: "S-11", cat: "情報・ツール", color: "emerald", pt: "+20点", title: "電話代理＆指差し板", desc: "一人きりにしないシフトの工夫と、来客が来ても指差しや筆談ですぐに対応できる案内ボードをカウンターに常備します！", fit: ["◎", "◎", "◎"], img: "images/solution_11_phone_board.jpg" },
+      { id: "S-12", cat: "情報・ツール", color: "emerald", pt: "+15点", title: "雑談・休憩の見える化", desc: "業務以外の雑談や笑い話も一言メモやチャットで共有して孤立を防ぎます（一人で静かに休みたい時間も大切に尊重します）。", fit: ["○", "◎", "◎"], img: "images/solution_12_breaktime.jpg" },
+
+      { id: "S-13", cat: "建設的対話", color: "amber", pt: "+25点", title: "対話（どうしたい？）", desc: "勝手な思い込みをやめて、「手話・筆談・口話のどれが一番伝わりやすいですか？」と本人に直接相談してルールを決めます！", fit: ["◎", "◎", "◎"], img: "images/solution_13_dialogue.jpg" },
+      { id: "S-14", cat: "建設的対話", color: "amber", pt: "+25点", title: "行動アンサーバック", desc: "説明した後に「今の内容で、次に何をするか分かった？」と優しく確認し合い、「わかったふり」によるすれ違いをゼロにします。", fit: ["◎", "◎", "◎"], img: "images/solution_14_answerback.jpg" },
+      { id: "S-15", cat: "建設的対話", color: "amber", pt: "+25点", title: "帽子の色サイン提案", desc: "当事者本人からのアイデアを取り入れ、「指示の内容によって帽子の色や旗を変えて合図する」という分かりやすい工夫を採用します！", fit: ["◎", "◎", "◎"], img: "images/solution_15_hat_sign.jpg" },
+      { id: "S-16", cat: "建設的対話", color: "amber", pt: "+15点", title: "肩トントン・正面会話", desc: "本人の同意を得た上で、「聞こえる側から声をかける」「肩をトントンしてから正面で口元を見せて話す」をみんなに広げます。", fit: ["◎", "◎", "◎"], img: "images/solution_16_tap_front.jpg" },
+      { id: "S-17", cat: "建設的対話", color: "amber", pt: "+15点", title: "1人ずつ挙手ルール", desc: "話し合いの時は手を挙げてから1人ずつ話すルールを決め、今だれが発言しているのか目で追って理解できるようにします。", fit: ["◎", "◎", "◎"], img: "images/solution_17_raise_hand.jpg" },
+      { id: "S-18", cat: "建設的対話", color: "amber", pt: "+20点", title: "相談係＆交換日記", desc: "困った時にすぐ相談できる担当パートナーを決め、毎日の気づきを交換日記やチャットで気軽にやり取りできる安心感をつくります。", fit: ["○", "◎", "◎"], img: "images/solution_18_exchange_diary.jpg" },
+      { id: "S-19", cat: "建設的対話", color: "amber", pt: "+20点", title: "強みを生かす役割", img: "images/solution_19_strengths.jpg", desc: "「電話ができないから無理」と外すのではなく、図解力や空間デザインなど本人の強みが活きる大切な役割を任せます！", fit: ["◎", "◎", "◎"] },
+      { id: "S-20", cat: "建設的対話", color: "amber", pt: "+15点", title: "ミニ手話＆50音表", img: "images/solution_20_mini_sign.jpg", desc: "教室や職場に手話の50音表を貼ったり、「おはよう」「ありがとう」などの簡単な手話をみんなで楽しく覚えて使います！", fit: ["◎", "○", "○"] },
+      { id: "S-21", cat: "デフ・スペース", color: "amber", pt: "+20点", title: "イスの脚にテニスボール", img: "images/solution_21_tennis_ball.jpg", desc: "机やイスを引く「キーッ」「ガタガタ」という雑音は補聴器に大きく響きます。脚にテニスボールなどをはめて、摩擦による騒音をおさえます！", fit: ["○", "○", "◎"] }
+    ];
+
+    // --- 描画ヘルパー（12px 4行説明 ＋ イラスト枠自動最大化） ---
+    function renderArtSlot(img, hint, bgClass, borderClass, textClass) {
+      if (img) {
+        return `<div class="art-box flex-1 min-h-[90px] border ${borderClass} ${bgClass} my-1">
+                  <img src="${img}" class="w-full h-full object-cover object-top">
+                </div>`;
+      }
+      return `<div class="art-box art-placeholder flex-1 min-h-[80px] border border-dashed ${borderClass} ${bgClass} my-1 flex flex-col items-center justify-center text-center p-1.5">
+                <span class="text-[10.5px] font-black ${textClass} bg-white/95 px-2.5 py-0.5 rounded-full shadow-sm mb-1">オリジナルイラスト枠</span>
+                <span class="text-[10px] font-bold ${textClass} leading-tight">${hint}</span>
+              </div>`;
+    }
+
+    // 1. ニーズカード描画
+    document.getElementById("needs-grid").innerHTML = NEEDS_CARDS.map(c => `
+      <div class="cut-slot">
+        <div class="card-rounded border-2 border-purple-200 bg-gradient-to-b from-purple-50/70 to-white p-1.5 gap-0.5">
+          <div class="flex items-center justify-between gap-1 shrink-0">
+            <h4 class="text-[14px] font-black text-purple-950 leading-tight truncate">${c.title}</h4>
+            <span class="bg-purple-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shrink-0">${c.id}</span>
+          </div>
+          ${renderArtSlot(c.img, c.imgHint, "bg-purple-50", "border-purple-300", "text-purple-700")}
+          <div class="space-y-1 shrink-0">
+            <p class="text-[12px] text-slate-800 leading-snug font-bold">${c.desc}</p>
+            <div class="space-y-0.5 text-[9.5px] font-bold">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-md px-2 py-0.5"><strong class="text-emerald-700">◎ 合う配慮:</strong> ${c.good}</div>
+              <div class="bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5"><strong class="text-amber-700">△ 注意:</strong> ${c.warn}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    // 2. ロールカード描画
+    const roleThemes = {
+      indigo: { b: "border-indigo-200", bg: "from-indigo-50/60", tag: "bg-indigo-600", sub: "text-indigo-600 bg-indigo-50", skill: "from-indigo-500 to-purple-500" },
+      blue: { b: "border-blue-200", bg: "from-blue-50/60", tag: "bg-blue-600", sub: "text-blue-600 bg-blue-50", skill: "from-blue-500 to-sky-500" },
+      emerald: { b: "border-emerald-200", bg: "from-emerald-50/60", tag: "bg-emerald-600", sub: "text-emerald-700 bg-emerald-50", skill: "from-emerald-500 to-teal-500" },
+      amber: { b: "border-amber-200", bg: "from-amber-50/60", tag: "bg-amber-500", sub: "text-amber-700 bg-amber-50", skill: "from-amber-500 to-orange-500" },
+      rose: { b: "border-rose-200", bg: "from-rose-50/60", tag: "bg-rose-500", sub: "text-rose-700 bg-rose-50", skill: "from-rose-500 to-pink-500" },
+      slate: { b: "border-slate-300", bg: "from-slate-50/60", tag: "bg-slate-600", sub: "text-slate-600 bg-slate-100", skill: "from-slate-600 to-slate-700" }
+    };
+    document.getElementById("roles-grid").innerHTML = ROLES_CARDS.map(c => {
+      const t = roleThemes[c.theme];
+      return `
+      <div class="cut-slot">
+        <div class="card-rounded border-2 ${t.b} bg-gradient-to-b ${t.bg} to-white p-1.5 gap-0.5">
+          <div class="flex items-center justify-between gap-1 shrink-0">
+            <div class="flex items-baseline gap-1 truncate">
+              <h4 class="text-[14.5px] font-black text-slate-900">${c.name}</h4>
+              <span class="text-[9.5px] font-bold ${t.sub} px-1.5 rounded-full">${c.sub}</span>
+            </div>
+            <span class="${t.tag} text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0">${c.badge}</span>
+          </div>
+          ${renderArtSlot(c.img, c.imgHint, "bg-slate-50", t.b, "text-slate-600")}
+          <div class="space-y-1 shrink-0">
+            <p class="text-[12px] text-slate-800 leading-snug font-bold">${c.desc}</p>
+            <div class="bg-gradient-to-r ${t.skill} text-white rounded-xl p-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black">⚡ ${c.skill}</span>
+                <span class="bg-amber-300 text-slate-950 text-[9.5px] font-black px-1.5 rounded-full">${c.pt}</span>
+              </div>
+              <p class="text-[10px] leading-tight opacity-95 font-bold mt-0.5">${c.skillDesc}</p>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    // 3. バリアカード描画
+    const barrierThemes = {
+      orange: { b: "border-orange-200", bg: "from-orange-50/70", tag: "bg-orange-500", sub: "text-orange-600", hintBg: "bg-orange-50 border-orange-200 text-orange-800" },
+      blue: { b: "border-blue-200", bg: "from-blue-50/70", tag: "bg-blue-600", sub: "text-blue-600", hintBg: "bg-blue-50 border-blue-200 text-blue-800" },
+      purple: { b: "border-purple-200", bg: "from-purple-50/70", tag: "bg-purple-600", sub: "text-purple-600", hintBg: "bg-purple-50 border-purple-200 text-purple-800" }
+    };
+    function renderBarrierBatch(list) {
+      return list.map(c => {
+        const t = barrierThemes[c.color];
+        return `
+        <div class="cut-slot">
+          <div class="card-rounded border-2 ${t.b} bg-gradient-to-b ${t.bg} to-white p-1.5 gap-0.5">
+            <div class="flex items-center justify-between gap-1 shrink-0">
+              <h4 class="text-[14px] font-black text-slate-900 leading-tight truncate">${c.title}</h4>
+              <span class="${t.tag} text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0">${c.type}</span>
+            </div>
+            ${renderArtSlot(c.img || "", `${c.title}のイラスト枠`, "bg-white", t.b, t.sub)}
+            <div class="space-y-1 shrink-0">
+              <p class="text-[12px] text-slate-800 leading-snug font-bold">${c.desc}</p>
+              <div class="${t.hintBg} border rounded-lg px-2 py-0.5 flex items-center justify-between text-[9.5px] font-black">
+                <span>ヒント:</span>
+                <span>${c.hint}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("barriers-grid-1").innerHTML = renderBarrierBatch(BARRIER_CARDS.slice(0, 9));
+    document.getElementById("barriers-grid-2").innerHTML = renderBarrierBatch(BARRIER_CARDS.slice(9, 15));
+
+    // 4. 配慮カード描画
+    const solThemes = {
+      sky: { b: "border-sky-200", bg: "from-sky-50/70", tag: "bg-sky-500", title: "text-sky-950", box: "bg-sky-50/80 border-sky-200 text-sky-800" },
+      emerald: { b: "border-emerald-200", bg: "from-emerald-50/70", tag: "bg-emerald-600", title: "text-emerald-950", box: "bg-emerald-50/80 border-emerald-200 text-emerald-800" },
+      amber: { b: "border-amber-200", bg: "from-amber-50/70", tag: "bg-amber-500", title: "text-amber-950", box: "bg-amber-50/80 border-amber-200 text-amber-800" }
+    };
+    function renderSolutionBatch(list) {
+      return list.map(c => {
+        const t = solThemes[c.color];
+        return `
+        <div class="cut-slot">
+          <div class="card-rounded border-2 ${t.b} bg-gradient-to-b ${t.bg} to-white p-1.5 gap-0.5">
+            <div class="flex items-center justify-between gap-1 shrink-0">
+              <h4 class="text-[13.5px] font-black ${t.title} leading-tight truncate">${c.title}</h4>
+              <span class="bg-amber-300 text-slate-950 text-[9.5px] font-black px-1.5 py-0.5 rounded-full shrink-0">${c.pt}</span>
+            </div>
+            ${renderArtSlot(c.img || "", `${c.title}のイラスト枠`, "bg-white", t.b, t.title)}
+            <div class="space-y-1 shrink-0">
+              <p class="text-[12px] text-slate-800 leading-snug font-bold">${c.desc}</p>
+              <div class="${t.box} border rounded-xl p-1">
+                <div class="grid grid-cols-3 gap-1 text-center text-[9.5px] font-black">
+                  <div class="bg-white rounded-full py-0.5">ろう ${c.fit[0]}</div>
+                  <div class="bg-white rounded-full py-0.5">中途 ${c.fit[1]}</div>
+                  <div class="bg-white rounded-full py-0.5">難聴 ${c.fit[2]}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("solutions-grid-1").innerHTML = renderSolutionBatch(SOLUTION_CARDS.slice(0, 9));
+    document.getElementById("solutions-grid-2").innerHTML = renderSolutionBatch(SOLUTION_CARDS.slice(9, 18));
+    document.getElementById("solutions-grid-3").innerHTML = renderSolutionBatch(SOLUTION_CARDS.slice(18, 21));
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>インクルーシブ・ゲーム『ミラクル・フェスティバル』| 3つのバリアとデフスペースで学ぶ合理的配慮 | ミミノバ</title>
+  <meta name="description"
+    content="小学生から企業研修まで。環境・情報・意識の「3つのバリア」と「デフ・スペース（空間デザイン）」を体験する協力型ボードゲーム。自治体・企業CSR向けの出張ワークショップのご案内。">
+
+  <!-- OGP設定（SNSシェア用） -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://miminoba.jp/boardgame/">
+  <meta property="og:title" content="インクルーシブ・ゲーム『ミラクル・フェスティバル』| ミミノバ">
+  <meta property="og:description" content="環境・情報・意識の3つのバリアとデフスペース（空間デザイン）を体験する協力型ボードゲーム。">
+  <meta property="og:image" content="https://miminoba.jp/boardgame/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://miminoba.jp/boardgame/ogp.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+
+  <!-- ミミノバ公式 共通ヘッダー＆フッター -->
+  <link rel="stylesheet" href="miminoba-nav.css">
+  <script src="miminoba-nav.js" defer></script>
+
+  <style>
+    body {
+      font-family: 'Zen Maru Gothic', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .gradient-hero {
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 50%, #fef3c7 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- ミミノバ公式 共通ヘッダー挿入枠 -->
+  <div id="miminoba-header"></div>
+
+  <!-- ツール独自サブヘッダー -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-2xl">🎪</span>
+        <a href="#" class="font-black text-slate-900 tracking-tight text-base sm:text-lg flex items-center gap-2">
+          ミラクル・フェスティバル
+          <span
+            class="hidden xl:inline-block text-[11px] bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full">v2.0</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-bold text-slate-700">
+        <a href="#about" class="hover:text-indigo-600 transition whitespace-nowrap">ゲームの特長</a>
+        <a href="#deafspace" class="hover:text-indigo-600 transition whitespace-nowrap">3つのバリアとデフスペース</a>
+        <a href="#rules" class="hover:text-indigo-600 transition whitespace-nowrap">ゲームの流れ</a>
+        <a href="#cards" class="hover:text-indigo-600 transition whitespace-nowrap">カード紹介</a>
+        <a href="#plans" class="hover:text-indigo-600 transition whitespace-nowrap">ワークショップ</a>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="print-cards.html" target="_blank"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-indigo-600 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition border border-slate-200 whitespace-nowrap">
+          <span>🖨️</span> 試作カード印刷
+        </a>
+        <a href="#contact"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm hover:shadow transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>📩</span> お問い合わせ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="gradient-hero py-14 sm:py-20 border-b border-indigo-100 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div
+            class="inline-flex items-center gap-2 bg-white/90 border border-indigo-200 text-indigo-900 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+            <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l8-4v18" />
+              <path d="M19 21V11l-6-4" />
+              <path d="M9 9v.01" />
+              <path d="M9 12v.01" />
+              <path d="M9 15v.01" />
+              <path d="M9 18v.01" />
+            </svg>
+            デフ・スペース建築哲学 × 3つのバリア解消ゲーム
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+            違いを力に、対話でひらく。<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+              合理的配慮を学ぶ協力型ボードゲーム
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            『みんなでつくる！ミラクル・フェスティバル』は、聴覚障がいのある仲間と対話し、「環境・情報・意識の3つのバリア」を、デフ・スペース（空間デザイン）と工夫で解決する体験型ロールプレイングゲームです。
+          </p>
+          <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3">
+            <a href="#about"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 text-xs sm:text-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              </svg>
+              ゲームの特長・学びを見る
+            </a>
+            <a href="print-cards.html" target="_blank"
+              class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center gap-2 text-xs sm:text-sm">
+              <svg class="w-4 h-4 text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              A4印刷シート（PDF用）
+            </a>
+            <a href="#plans"
+              class="bg-amber-400 hover:bg-amber-300 text-indigo-950 font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 text-xs sm:text-sm">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <path d="M12 11h4" />
+                <path d="M12 16h4" />
+                <path d="M8 11h.01" />
+                <path d="M8 16h.01" />
+              </svg>
+              研修・開催プラン
+            </a>
+          </div>
+          <div
+            class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg> 小学生から大人まで</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg> 減点なしの完全加点方式</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg> 1ゲーム15〜20分</span>
+          </div>
+        </div>
+
+        <!-- ヒーロービジュアル（カードの組み合わせ図解） -->
+        <div class="lg:col-span-5">
+          <div class="bg-white p-6 rounded-3xl shadow-xl border border-slate-200 relative">
+            <div
+              class="absolute -top-3 -right-3 bg-blue-600 text-white text-xs font-black px-3 py-1 rounded-full shadow">
+              デフスペース対応！
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- 当事者カード -->
+              <div class="bg-purple-50 border-2 border-purple-200 p-3.5 rounded-2xl flex items-center gap-3.5">
+                <img src="images/sample_2_flatvector.jpg" alt="ひかり"
+                  class="w-16 h-16 rounded-2xl object-cover object-top shadow-sm border border-purple-200 shrink-0">
+                <div>
+                  <span class="text-[10px] font-bold text-purple-700 bg-purple-200 px-2 py-0.5 rounded-full">当事者ロール（ろう /
+                    中途 / 難聴）</span>
+                  <h4 class="font-bold text-purple-950 text-sm mt-0.5">ひかり（視覚＆アイデアの達人）</h4>
+                  <p class="text-[11px] text-purple-800 leading-tight">空間の見通しや図解でチームのピンチを大チャンスに変える！</p>
+                </div>
+              </div>
+
+              <!-- 矢印 -->
+              <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-slate-400">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+                3つのバリアを空間と対話で解消
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </div>
+
+              <!-- バリア VS 配慮 -->
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl text-center">
+                  <span class="text-orange-800 font-bold flex items-center justify-center gap-1 mb-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <path d="M12 9v4" />
+                      <path d="M12 17h.01" />
+                    </svg>
+                    環境のバリア
+                  </span>
+                  <p class="text-slate-600 text-[11px]">体育館の反響音で声が響く！</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl text-center">
+                  <span class="text-blue-800 font-bold flex items-center justify-center gap-1 mb-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 21h18" />
+                      <path d="M5 21V7l8-4v18" />
+                      <path d="M19 21V11l-6-4" />
+                    </svg>
+                    デフ・スペース
+                  </span>
+                  <p class="text-slate-600 text-[11px]">円形U字配置＆吸音カーテン！</p>
+                </div>
+              </div>
+
+              <div
+                class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-indigo-900">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                </svg>
+                ひかりの【スーパービジュアル】発動！ ＋30点 獲得
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ゲームの3大特長（なぜこのゲームなのか） -->
+  <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">Philosophy & Design</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          「一方的に助ける」のではない。<br>お互いの強みで最高の結果を出す。
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-3">
+          従来の「障害理解教育」にありがちだった「大変さを知るだけ」「お説教」を脱却。合理的配慮の本質を自然と肌で学べる3つの設計哲学。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- 特長 1 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-2">当事者の強み（ストレングス）を発揮</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            聴覚障がいのあるロールを「配慮されるだけの存在」にしません。図解力や空間把握などの固有スキルでチームのピンチを救うヒーローとして活躍します。
+          </p>
+        </div>
+
+        <!-- 特長 2 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-2">全員で達成する「協力型」</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            勝ち負けの対戦ではなく、全員で対話して街や職場の「バリア」を取り除くコ・オペレーティブ設計。小学生からシニアまで心理的安全性を持って参加できます。
+          </p>
+        </div>
+
+        <!-- 特長 3 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+              <polyline points="16 7 22 7 22 13" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-2">減点ゼロ！加点フォーカス</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            「うまく配慮できなかった」をペナルティにしません。適切な工夫が生まれた時にチームスコアが一気に伸びる加点方式で、自己肯定感と達成感を高めます。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 3つのバリアとデフ・スペース＆聴覚障がいの多様性 -->
+  <section id="deafspace" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">Deep Learning</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          「個人の障害」ではなく「環境と空間」を変える。<br>
+          3つのバリアと、デフ・スペース（DeafSpace）の思想。
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-3">
+          合理的配慮は、誰かの我慢や施しではありません。空間のデザインと対話のルールを少し整えるだけで、誰もが心地よく活躍できる場が生まれます。
+        </p>
+      </div>
+
+      <!-- 3つのバリア -->
+      <div class="mb-14">
+        <h3 class="text-center text-sm font-bold text-slate-800 mb-6 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="6" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          ゲームに登場する「3つのバリア」
+        </h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="bg-white border-2 border-orange-200 p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden border border-orange-100 shadow-sm mb-4 bg-orange-50">
+              <img src="images/icons/barrier_env.jpg" alt="環境のバリア" class="w-full h-full object-cover">
+            </div>
+            <h4 class="font-bold text-base text-orange-950 mb-2">環境のバリア（空間・物理）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              体育館の反響音、手話が見えない暗がり、すれ違えない狭い通路、死角になる太い柱など、<strong>「建物や部屋の構造」</strong>に潜む壁です。
+            </p>
+          </div>
+          <div
+            class="bg-white border-2 border-blue-200 p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden border border-blue-100 shadow-sm mb-4 bg-blue-50">
+              <img src="images/icons/barrier_info.jpg" alt="情報のバリア" class="w-full h-full object-cover">
+            </div>
+            <h4 class="font-bold text-base text-blue-950 mb-2">情報のバリア（伝達・手段）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              音声だけの館内放送、字幕のない動画、早口すぎる説明、複数人のガヤガヤ同時発話など、<strong>「情報の出し方・伝え方」</strong>にある壁です。
+            </p>
+          </div>
+          <div
+            class="bg-white border-2 border-purple-200 p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden border border-purple-100 shadow-sm mb-4 bg-purple-50">
+              <img src="images/icons/barrier_mind.jpg" alt="意識のバリア" class="w-full h-full object-cover">
+            </div>
+            <h4 class="font-bold text-base text-purple-950 mb-2">意識のバリア（態度・心理）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              「後でいいや」と説明を省くこと、勝手な決めつけ、声をかける遠慮、「聞こえないから無理」という諦めなど、<strong>「人の心や態度」</strong>の壁です。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- デフ・スペースの知恵 -->
+      <div class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white p-8 sm:p-10 rounded-3xl shadow-xl">
+        <div class="max-w-3xl">
+          <span
+            class="inline-block bg-blue-500/30 text-blue-200 text-xs font-bold px-3 py-1 rounded-full mb-3 border border-blue-400/30">
+            世界標準の建築哲学
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black mb-3">
+            デフ・スペース（DeafSpace Guidelines）をゲームで体験！
+          </h3>
+          <p class="text-xs sm:text-sm text-blue-100 leading-relaxed mb-6">
+            米ギャローデット大学が提唱する、ろう者・難聴者の知覚に基づく空間設計原則です。ゲームの配慮カードとして登場し、プレイヤーは「空間を変えるだけで全員が過ごしやすくなる」魔法を体感します。
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="bg-white/10 p-3.5 rounded-xl border border-white/10">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                円形・U字の座席配置（見通し）
+              </span>
+              全員の顔・口元・手話が360度見渡せ、死角をゼロにするレイアウト。
+            </div>
+            <div class="bg-white/10 p-3.5 rounded-xl border border-white/10">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                </svg>
+                やさしい光とコントラスト背景
+              </span>
+              まぶしい逆光を防ぐ間接照明と、手話や表情が映えるブルー系背景色。
+            </div>
+            <div class="bg-white/10 p-3.5 rounded-xl border border-white/10">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                ゆったり幅広スロープ・通路
+              </span>
+              手話で対話しながら並んでスムーズに歩けるゆとりのある空間動線。
+            </div>
+            <div class="bg-white/10 p-3.5 rounded-xl border border-white/10">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+                  <line x1="22" x2="16" y1="9" y2="15" />
+                  <line x1="16" x2="22" y1="9" y2="15" />
+                </svg>
+                吸音材と騒音・反響コントロール
+              </span>
+              補聴器に響くエコーやイスの摩擦音をおさえる吸音材・テニスボール等の工夫。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 聴覚障がいの多様性（3つのニーズタイプ） -->
+      <div class="mt-14 pt-12 border-t border-slate-200">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold text-purple-600 tracking-widest uppercase">Individual Needs (v2.0)</span>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
+            「聴覚障がい＝手話だけ・字幕だけ」ではありません。<br>
+            3つのコミュニケーション特性をゲームで体感。
+          </h3>
+          <p class="text-xs text-slate-500 mt-2">
+            同じ聴覚障がいでも、育った背景や聞こえ方によって必要な配慮はまったく異なります。ゲーム開始時に以下の「ニーズカード」を引くことで、毎回異なるリアルな対話を学べます。
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white border border-purple-200 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-black bg-purple-600 text-white px-2.5 py-0.5 rounded-full">TYPE-A</span>
+            <h4 class="font-bold text-base text-purple-950 mt-2 mb-1">ろう者タイプ（手話が第一言語）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              手話や視覚表現が自然。日本語の長い字幕や難しい漢字の筆談だけでは、十分に伝わらないことがあります。
+            </p>
+            <div
+              class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              ◎ 手話・図解・簡潔なメモ</div>
+          </div>
+          <div class="bg-white border border-indigo-200 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-black bg-indigo-600 text-white px-2.5 py-0.5 rounded-full">TYPE-B</span>
+            <h4 class="font-bold text-base text-indigo-950 mt-2 mb-1">中途失聴タイプ（文字・テキスト中心）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              手話ができないことが多く、話すこともできるため「挨拶を無視した」と誤解されやすい悩みがあります。
+            </p>
+            <div
+              class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              ◎ 字幕・チャット・事前資料</div>
+          </div>
+          <div class="bg-white border border-sky-200 p-5 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-black bg-sky-600 text-white px-2.5 py-0.5 rounded-full">TYPE-C</span>
+            <h4 class="font-bold text-base text-sky-950 mt-2 mb-1">難聴タイプ（補聴器＋口話・環境）</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">
+              「補聴器なら聞こえる」という誤解が壁。騒音や複数人の同時発話では聞き取りが困難になります。
+            </p>
+            <div
+              class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              ◎ デフスペース・正面対話</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ゲームの流れ（5つのフェーズ） -->
+  <section id="rules" class="py-16 sm:py-20 bg-white border-b border-slate-100">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">How to Play</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          ゲームの流れ（1ターンの5ステップ）
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          1ターンは対話を中心にテンポよく進みます。全6ターンを終えて目標スコア100点を目指します。
+        </p>
+      </div>
+
+      <div class="space-y-4">
+
+        <!-- Step 1 -->
+        <div
+          class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div
+            class="w-10 h-10 bg-red-100 text-red-700 font-bold rounded-xl flex items-center justify-center text-sm shrink-0">
+            01
+          </div>
+          <div class="grow">
+            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">フェーズ 1</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">バリア発生（環境・情報・意識のカードを引く）</h4>
+            <p class="text-xs text-slate-600 mt-1">
+              山札から「バリアカード」をオープン！体育館の反響音や館内放送、思い込みなど様々な課題が発生します。
+            </p>
+          </div>
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-red-200 shadow-sm bg-rose-50 shrink-0">
+            <img src="images/icons/phase_1.jpg" alt="フェーズ1 バリア発生" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div
+          class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-sm transition">
+          <div
+            class="w-10 h-10 bg-purple-100 text-purple-700 font-bold rounded-xl flex items-center justify-center text-sm shrink-0">
+            02
+          </div>
+          <div class="grow">
+            <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">フェーズ 2</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">建設的対話（どの方法が合う？と本人に確認）</h4>
+            <p class="text-xs text-slate-600 mt-1">
+              調査では82.3%の当事者が求める「本人に直接確認すること」を実践！手話・筆談・口話のどれが良いかを聞いてニーズを把握します。
+            </p>
+          </div>
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-purple-200 shadow-sm bg-purple-50 shrink-0">
+            <img src="images/icons/phase_2.jpg" alt="フェーズ2 建設的対話" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div
+          class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-sm transition">
+          <div
+            class="w-10 h-10 bg-blue-100 text-blue-700 font-bold rounded-xl flex items-center justify-center text-sm shrink-0">
+            03
+          </div>
+          <div class="grow">
+            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">フェーズ 3</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">複数手段の提案（デフスペース × ツール × 対話）</h4>
+            <p class="text-xs text-slate-600 mt-1">
+              「字幕だけ」「音声認識だけ」といった単一手段の限界を超えるため、手札の相性アイコン（◎）を見ながら複数の配慮カードを組み合わせます。
+            </p>
+          </div>
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-blue-200 shadow-sm bg-sky-50 shrink-0">
+            <img src="images/icons/phase_3.jpg" alt="フェーズ3 複数手段の提案" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div
+          class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-sm transition">
+          <div
+            class="w-10 h-10 bg-amber-100 text-amber-800 font-bold rounded-xl flex items-center justify-center text-sm shrink-0">
+            04
+          </div>
+          <div class="grow">
+            <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">フェーズ 4</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">理解＆行動チェック（「わかったふり」を防止！）</h4>
+            <p class="text-xs text-slate-600 mt-1">
+              約6割の当事者が経験する「わかったふり」を防ぐため、「今の内容で次に何をするか分かった？」とアンサーバック確認を行います。
+            </p>
+          </div>
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-amber-200 shadow-sm bg-amber-50 shrink-0">
+            <img src="images/icons/phase_4.jpg" alt="フェーズ4 理解と行動チェック" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div
+          class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-sm transition">
+          <div
+            class="w-10 h-10 bg-indigo-100 text-indigo-700 font-bold rounded-xl flex items-center justify-center text-sm shrink-0">
+            05
+          </div>
+          <div class="grow">
+            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">フェーズ 5</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">大成功加点＆スコアトラック前進！</h4>
+            <p class="text-xs text-slate-600 mt-1">
+              バリア解消で＋20点、スキルボーナスで＋10点！コマを進めて目標100点達成へ向けてチーム一丸となります。
+            </p>
+          </div>
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-indigo-200 shadow-sm bg-indigo-50 shrink-0">
+            <img src="images/icons/phase_5.jpg" alt="フェーズ5 大成功加点とゴール" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- カードの紹介（ネタバレ防止の厳選ビジュアル見本） -->
+  <section id="cards" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">Cards Lineup</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          カードデザインの一例（一部公開）
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          当日のワクワク感を守るため、全44枚（ニーズ3種・ロール5+1種・バリア15種・配慮21種）の中から一部のデザイン例のみをご紹介します。
+        </p>
+      </div>
+
+      <!-- 厳選4枚のビジュアルサンプル -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- 見本1: ロールカード -->
+        <div
+          class="bg-gradient-to-b from-indigo-50/80 to-white border-2 border-indigo-200 rounded-2xl p-3 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="font-black text-sm text-slate-900">ひかり</span>
+              <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">主役ロール</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border border-indigo-200 mb-2.5">
+              <img src="images/sample_2_flatvector.jpg" alt="主役ロール ひかり" class="w-full h-full object-cover object-top">
+            </div>
+            <p class="text-xs text-slate-700 font-bold leading-relaxed mb-2">
+              音の情報は届きにくいけれど、視覚の整理や図解は誰よりも得意！チームのピンチを救うヒーローです。
+            </p>
+          </div>
+          <div
+            class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+            <span>固有スキル：スーパービジュアル</span>
+            <span class="bg-amber-300 text-slate-950 px-1.5 rounded-full">+10点</span>
+          </div>
+        </div>
+
+        <!-- 見本2: バリアカード -->
+        <div
+          class="bg-gradient-to-b from-orange-50/80 to-white border-2 border-orange-200 rounded-2xl p-3 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="font-black text-sm text-slate-900">ざわざわ体育館</span>
+              <span class="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">環境のバリア</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border border-orange-200 mb-2.5">
+              <img src="images/barrier_01_gym.jpg" alt="ざわざわ体育館" class="w-full h-full object-cover object-top">
+            </div>
+            <p class="text-xs text-slate-700 font-bold leading-relaxed mb-2">
+              広い体育館は音が反響しやすく、補聴器は周りの雑音まで大きく拾ってしまうため大事な指示が聞こえません！
+            </p>
+          </div>
+          <div
+            class="bg-orange-50 border border-orange-200 text-orange-800 text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+            <span>ヒント：</span>
+            <span>音響調整 / 視覚化</span>
+          </div>
+        </div>
+
+        <!-- 見本3: 配慮カード（空間） -->
+        <div
+          class="bg-gradient-to-b from-sky-50/80 to-white border-2 border-sky-200 rounded-2xl p-3 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="font-black text-sm text-sky-950">円形・U字の座席配置</span>
+              <span class="bg-amber-300 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">+20点</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border border-sky-200 mb-2.5">
+              <img src="images/solution_01_u_shape.jpg" alt="円形・U字の座席配置" class="w-full h-full object-cover object-top">
+            </div>
+            <p class="text-xs text-slate-700 font-bold leading-relaxed mb-2">
+              机やイスを丸やUの字に並べて、全員の顔・口元・手話が360度見通せるようにし、死角をゼロにします！
+            </p>
+          </div>
+          <div
+            class="bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-bold px-2 py-1 rounded-lg grid grid-cols-3 gap-1 text-center">
+            <span class="bg-white rounded-full py-0.5">ろう ◎</span>
+            <span class="bg-white rounded-full py-0.5">中途 ◎</span>
+            <span class="bg-white rounded-full py-0.5">難聴 ◎</span>
+          </div>
+        </div>
+
+        <!-- 見本4: 配慮カード（教室の工夫） -->
+        <div
+          class="bg-gradient-to-b from-amber-50/80 to-white border-2 border-amber-200 rounded-2xl p-3 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <span class="font-black text-sm text-amber-950">イスの脚にテニスボール</span>
+              <span class="bg-amber-300 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">+20点</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border border-amber-200 mb-2.5">
+              <img src="images/solution_21_tennis_ball.jpg" alt="イスの脚にテニスボール"
+                class="w-full h-full object-cover object-top">
+            </div>
+            <p class="text-xs text-slate-700 font-bold leading-relaxed mb-2">
+              机やイスを引く「キーッ」「ガタガタ」という雑音は補聴器に響きます。脚にクッションをはめて騒音をおさえます！
+            </p>
+          </div>
+          <div
+            class="bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold px-2 py-1 rounded-lg grid grid-cols-3 gap-1 text-center">
+            <span class="bg-white rounded-full py-0.5">ろう ○</span>
+            <span class="bg-white rounded-full py-0.5">中途 ○</span>
+            <span class="bg-white rounded-full py-0.5">難聴 ◎</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ネタバレ防止＆主催者向けリンク -->
+      <div
+        class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div class="text-xs text-slate-600 text-center sm:text-left">
+          <strong class="text-slate-900 block text-sm mb-0.5">このほかにも多彩なカードが登場！（全44枚構成）</strong>
+          ニーズカード3種・ロールカード5+1種・バリアカード15種・配慮カード21種を収録。毎回ちがう課題と対話が生まれます。
+        </div>
+        <a href="print-cards.html" target="_blank"
+          class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect width="12" height="8" x="6" y="14" />
+          </svg>
+          主催者・事前確認用シート（全44枚）
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ワークショップ導入プラン & 費用 -->
+  <section id="plans" class="py-16 sm:py-20 bg-white border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">Workshop Plans</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          出張ワークショップのご案内
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">
+          専門ファシリテーターが現地へ赴き、教材・特製ボードゲーム一式をご用意して実施します。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- プラン 1: 学校・教育 -->
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="inline-block bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              学校・放課後デイ向け
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">小学生向け体験教室</h3>
+            <p class="text-xs text-slate-600 mb-6 leading-relaxed">
+              総合的な学習の時間や人権教室に最適。遊びを通して「3つのバリア」と「環境の工夫」を直感的に学びます。
+            </p>
+            <ul class="text-xs space-y-2.5 text-slate-700 border-t border-slate-200 pt-4 mb-6">
+              <li class="flex items-center gap-2">✔ 所要時間: 45分〜90分（1コマ〜）</li>
+              <li class="flex items-center gap-2">✔ 対象人数: 20名〜100名（学年単位可）</li>
+              <li class="flex items-center gap-2">✔ 小学生にもわかりやすいルール・振り返りシート付き</li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 mb-3">学校特別助成・予算に応じた相談可</div>
+            <a href="#contact"
+              class="block text-center w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-2.5 rounded-xl text-xs transition">
+              学校向け相談をする
+            </a>
+          </div>
+        </div>
+
+        <!-- プラン 2: 自治体・公民館 -->
+        <div
+          class="bg-indigo-50/70 rounded-3xl p-6 sm:p-8 border-2 border-indigo-400 flex flex-col justify-between relative shadow-md">
+          <div class="absolute -top-3 right-6 bg-indigo-600 text-white text-[10px] font-bold px-3 py-0.5 rounded-full">
+            一番人気
+          </div>
+          <div>
+            <div class="inline-block bg-indigo-200 text-indigo-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              自治体・人権啓発
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-indigo-950 mb-2">市民・親子共生ワークショップ</h3>
+            <p class="text-xs text-indigo-900/80 mb-6 leading-relaxed">
+              公民館や福祉センターでの人権啓発・生涯学習事業に。親子でデフスペースの空間づくりと合理的配慮を体感。
+            </p>
+            <ul class="text-xs space-y-2.5 text-indigo-950 border-t border-indigo-200 pt-4 mb-6">
+              <li class="flex items-center gap-2">✔ 所要時間: 90分〜120分</li>
+              <li class="flex items-center gap-2">✔ 当事者ゲスト・手話体験との連動可能</li>
+              <li class="flex items-center gap-2">✔ 自治体報告書用アンケート集計サポート</li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-xs text-indigo-700 mb-3">自治体仕様書・請求払い対応</div>
+            <a href="#contact"
+              class="block text-center w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">
+              自治体向け見積もりを依頼
+            </a>
+          </div>
+        </div>
+
+        <!-- プラン 3: 企業CSR・研修 -->
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="inline-block bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              企業CSR / D&I研修
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">企業向けインクルージョン研修</h3>
+            <p class="text-xs text-slate-600 mb-6 leading-relaxed">
+              オフィスのデフスペース化や障害者雇用チームの環境改善に。ビジネス現場を想定した高度なリフレクションを提供。
+            </p>
+            <ul class="text-xs space-y-2.5 text-slate-700 border-t border-slate-200 pt-4 mb-6">
+              <li class="flex items-center gap-2">✔ 所要時間: 2時間〜半日</li>
+              <li class="flex items-center gap-2">✔ 職場環境アセスメント・実践対話</li>
+              <li class="flex items-center gap-2">✔ CSRレポート・SDGs活動への掲載支援</li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 mb-3">オンライン・ハイブリッド開催対応</div>
+            <a href="#contact"
+              class="block text-center w-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-2.5 rounded-xl text-xs transition">
+              企業研修の資料を請求する
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ & お見積もりフォーム -->
+  <section id="contact" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase">Contact & Inquiry</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          ワークショップのご依頼・お見積もり相談
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          ご予算・日程・対象者に合わせた柔軟なカスタマイズが可能です。まずはお気軽にご相談ください。
+        </p>
+      </div>
+
+      <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm text-center space-y-6">
+        <div
+          class="w-14 h-14 bg-indigo-50 text-indigo-600 border border-indigo-100 rounded-2xl flex items-center justify-center mx-auto">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
+
+        <div class="max-w-lg mx-auto space-y-2">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">
+            ミミノバ公式 お問い合わせフォームより受付中
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            開催のご相談・お見積もりは、ミミノバ本体サイトのお問い合わせフォームにて承っております。お問い合わせ内容に以下の点をご記載いただくとスムーズです。
+          </p>
+        </div>
+
+        <div
+          class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-lg mx-auto text-left text-xs text-slate-700 space-y-1.5">
+          <div class="font-bold text-indigo-950 mb-1">ご記載いただくとスムーズな項目（目安）</div>
+          <div>・ご所属種別（学校・自治体・企業・その他）と団体名</div>
+          <div>・ご希望の開催時期、参加予定人数、ご予算感</div>
+          <div>・『ミラクル・フェスティバル』ワークショップ相談の旨</div>
+        </div>
+
+        <div class="pt-1">
+          <a href="https://miminoba.jp/contact" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition text-xs sm:text-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" x2="11" y1="2" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            ミミノバ公式 お問い合わせフォームへ進む
+          </a>
+        </div>
+
+        <p class="text-[11px] text-slate-400">
+          ※外部サイト（https://miminoba.jp/contact）が開きます。通常2営業日以内に担当よりご連絡いたします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ミミノバ公式 共通フッター挿入枠 -->
+  <div id="miminoba-footer"></div>
+
+</body>
+
+</html>
